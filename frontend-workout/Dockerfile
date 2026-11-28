@@ -1,12 +1,8 @@
-FROM node:14
-
-ARG PORT
+FROM node:22-bookworm-slim
 
 WORKDIR /app
 
 COPY . .
-
-RUN echo "PORT=${PORT}"
 RUN npm i
 
 CMD ["npm", "start"]

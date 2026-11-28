@@ -7,11 +7,8 @@ services:
     image: backend
     ports:
       - "3001:3001"
-    environment:
-      - MONGODB_URI=
-      - SECRET=
-      - HOST=localhost
-      - PORT=3001
+    env_file:
+      - ./backend-workout/.env
   frontend:
     build:
       context: ./frontend-workout
@@ -20,4 +17,4 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - PORT=3000
+      - BACKEND_URL=http://backend:3001
