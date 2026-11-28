@@ -1,13 +1,13 @@
 describe('Workout log app', function () {
   beforeEach(function () {
-    cy.request('POST', 'http://backend:3001/api/testing/reset')
+    cy.request('POST', `${Cypress.env('apiUrl')}/api/testing/reset`)
     const user = {
       newUsername: 'yodaiam',
       newName: 'Yoda',
       newPassword: 'doordonot'
     }
-    cy.request('POST', 'http://backend:3001/api/users/', user)
-    cy.visit('http://localhost:3000')
+    cy.request('POST', `${Cypress.env('apiUrl')}/api/users/`, user)
+    cy.visit('/')
   })
 
   it('front page can be opened', function () {
