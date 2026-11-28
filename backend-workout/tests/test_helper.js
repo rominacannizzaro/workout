@@ -15,7 +15,7 @@ const initialLogsWithNoUser = [
 const nonExistingId = async () => {
     const log = new Log({ date: 2020-12-12, workout: 'willremovethissoon' })
     await log.save()
-    await log.remove()
+    await log.deleteOne()
     
     return log._id.toString()
 }

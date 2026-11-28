@@ -48,7 +48,7 @@ logsRouter.post('/', async (request, response) => {
 })
 
 logsRouter.delete('/:id', async (request, response) => {
-  await Log.findByIdAndRemove(request.params.id)
+  await Log.findByIdAndDelete(request.params.id)
   response.status(204).end()
 })
 

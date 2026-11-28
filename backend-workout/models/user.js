@@ -1,5 +1,13 @@
 const mongoose = require('mongoose')
-const uniqueValidator = require('mongoose-unique-validator')
+const uniqueValidatorImport = require('mongoose-unique-validator')
+const uniqueValidator =
+    typeof uniqueValidatorImport === 'function'
+        ? uniqueValidatorImport
+        : uniqueValidatorImport.default
+
+if (typeof uniqueValidator !== 'function') {
+    throw new TypeError('mongoose-unique-validator must export a plugin function')
+}
 
 const userSchema = new mongoose.Schema({
     username: {
