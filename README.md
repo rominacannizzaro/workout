@@ -14,10 +14,13 @@ stored in a MongoDB database.
 
 ## Installation and usage
 
-In order to install and use this app locally, you will need to have NodeJS  
-and npm installed on your computer. Download this project, navigate to the  
-project folder in your terminal, install the dependencies running the command  
-`npm install`.
+Install Node.js 22.12 or newer and npm. From the project root, install the
+dependencies in each project:
+
+```sh
+cd backend-workout && npm ci
+cd ../frontend-workout && npm ci
+```
 
 You will also need to initiate a MongoDB instance (for example, by using  
 MongoDB Atlas). Within your database, you can create two collections: one  
@@ -28,12 +31,11 @@ copy-paste the urls of the collections to the project.
 In order to avoid hardcoding in the source code certain sensitive information  
 (the database addresses, the port and the 'SECRET' variable used for digitally  
 signing the user's token), those pieces of information should be passed to the  
-application as environment variables. One way to define the value of an  
-environment variable is to use the 'dotenv' library, which is installed as part  
-of the package.json dependencies. Once dotenv is installed (by initially  
-running `npm install`), create a .env file at the root of the backend project.  
-The environment variables 'MONGODB_URI', 'TEST_MONGODB_URI', 'PORT' and  
-'SECRET' are to be defined inside of the newly created .env file. Set the  
+application as environment variables. One way to define the value of an
+environment variable is to use the 'dotenv' library, which is installed as part
+of the package.json dependencies. Create a .env file at the root of the backend
+project. The environment variables 'MONGODB_URI', 'TEST_MONGODB_URI', 'PORT'
+and 'SECRET' are to be defined inside of the newly created .env file. Set the
 'MONGODB_URI' variable equal to the address of your database used for  
 development and production mode, set the 'TEST_MONGODB_URI' variable equal to  
 the address of your database used for test production, set the 'PORT' variable  
